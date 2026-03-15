@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Swag Labs</title>
+<meta charset="UTF-8">
+<link rel="stylesheet">
+</head>
+
+<body>
+
+<div id="root">
+<div class="login_wrapper">
+
+<input id="user-name">
+<input id="password">
+<button id="login-button">Login</button>
+
+</div>
+</div>
+
+</body>
+</html>
