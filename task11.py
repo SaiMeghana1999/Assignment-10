@@ -4,47 +4,27 @@ import time
 
 
 def login_and_fetch_data():
-    # Start browser
-    driver = webdriver.Chrome()
-
-    # Open website
-    driver.get("https://www.saucedemo.com/")
-
+    driver = webdriver.Chrome() # Start browser
+    driver.get("https://www.saucedemo.com/") # Open website
     time.sleep(2)
-
-    # Fetch title
-    title = driver.title
+    title = driver.title    # Fetch title details
     print("Title of webpage:", title)
-
-    # Fetch current URL
-    current_url = driver.current_url
+    current_url = driver.current_url  # Fetch current URL
     print("Current URL:", current_url)
-
-    # Enter username
-    username = driver.find_element(By.ID, "user-name")
+    username = driver.find_element(By.ID, "user-name")  # Enter username
     username.send_keys("standard_user")
-
-    # Enter password
-    password = driver.find_element(By.ID, "password")
+    password = driver.find_element(By.ID, "password")  # Enter password
     password.send_keys("secret_sauce")
-
-    # Click login
-    login_button = driver.find_element(By.ID, "login-button")
+    login_button = driver.find_element(By.ID, "login-button")  # Click login
     login_button.click()
-
     time.sleep(3)
 
-    # Get dashboard URL
-    dashboard_url = driver.current_url
+    dashboard_url = driver.current_url   # Get dashboard URL
     print("Dashboard URL:", dashboard_url)
+    page_content = driver.page_source  #  entire page details
 
-    # Extract entire page source
-    page_content = driver.page_source
-
-    # Save content to text file
     with open("webpage_task_11.txt", "w", encoding="utf-8") as file:
-        file.write(page_content)
-
+        file.write(page_content)       # Save content to text file
     print("Webpage content saved successfully!")
 
     driver.quit()

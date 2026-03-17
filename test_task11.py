@@ -1,5 +1,4 @@
 import logging
-
 import pytest
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -19,11 +18,8 @@ def test_valid_login(driver):  # Positive Test Case
     driver.find_element(By.ID, "user-name").send_keys("standard_user")   # Enter valid username
     driver.find_element(By.ID, "password").send_keys("secret_sauce")    # Enter valid password
     driver.find_element(By.ID, "login-button").click() # Click on login
-
     time.sleep(2)
-
-    # Check dashboard URL
-    assert "inventory" in driver.current_url
+    assert "inventory" in driver.current_url   # Check dashboard URL
 
 @pytest.mark.negative
 def test_invalid_login(driver):  # Negative Test Case
@@ -31,9 +27,7 @@ def test_invalid_login(driver):  # Negative Test Case
     driver.find_element(By.ID, "user-name").send_keys("wrong_user")
     driver.find_element(By.ID, "password").send_keys("wrong_password")
     driver.find_element(By.ID, "login-button").click()
-
     time.sleep(2)
-
     error_message = driver.find_element(By.XPATH, "//h3").text
     assert "Epic sadface" in error_message
 
@@ -55,6 +49,5 @@ def test_dashboard_url(driver):  # Test Dashboard URL
     driver.find_element(By.ID, "user-name").send_keys("standard_user")
     driver.find_element(By.ID, "password").send_keys("secret_sauce")
     driver.find_element(By.ID, "login-button").click()
-
     time.sleep(2)
     assert "inventory" in driver.current_url
